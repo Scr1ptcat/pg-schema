@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgschema"  #  Align package/distribution name
+version = "0.2.0"
+description = "Generic Postgres schema guard + COPY-merge pipeline (Core + adapters)."
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [{ name = "Sabatu & Lira" }]
+readme = "README.md"
+dependencies = ["sqlalchemy>=2.0","psycopg[binary]>=3.2"]
+
+[project.optional-dependencies]
+sqlmodel = ["sqlmodel>=0.0.25"]
+django = ["Django>=5.0"]
+
+[project.scripts]
+pg-schema = "pgschema.cli.main:app"  #  Point CLI entry to pgschema
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
